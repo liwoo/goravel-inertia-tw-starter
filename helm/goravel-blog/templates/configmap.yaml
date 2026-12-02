@@ -13,6 +13,10 @@ data:
   APP_TIMEZONE: {{ .Values.app.timezone | default "UTC" | quote }}
   APP_VERSION: {{ .Values.app.version | default .Chart.AppVersion | quote }}
 
+  # HTTP request timeout (seconds). Must be large enough for the heaviest page
+  # to fully render; too low truncates in-flight responses (partial transfer).
+  HTTP_REQUEST_TIMEOUT: {{ .Values.app.requestTimeout | default 30 | quote }}
+
   # Database configuration (PostgreSQL via PgBouncer)
   DB_CONNECTION: {{ .Values.app.database.connection | quote }}
   DB_HOST: {{ .Values.app.database.host | quote }}
