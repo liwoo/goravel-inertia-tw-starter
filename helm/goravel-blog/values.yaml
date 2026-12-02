@@ -160,6 +160,11 @@ app:
   timezone: "UTC"
   version: ""  # Set via CI/CD from package.json, falls back to Chart.AppVersion
 
+  # HTTP request timeout in seconds. The framework aborts (and truncates) any
+  # request that exceeds this. Keep comfortably above the slowest page's render
+  # time; 3s is too low for heavy admin pages against a remote DB.
+  requestTimeout: 30
+
   # Database configuration (PostgreSQL via PgBouncer)
   database:
     connection: "postgres"

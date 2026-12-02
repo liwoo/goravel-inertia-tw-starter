@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 
 	inertia_http "books-database/app/http/inertia"
+
 	"github.com/gin-gonic/gin/render"
 	"github.com/goravel/framework/contracts/route"
 	"github.com/goravel/framework/facades"
@@ -86,8 +87,13 @@ func init() {
 		"host": config.Env("APP_HOST", "127.0.0.1"),
 		// HTTP Port
 		"port": config.Env("APP_PORT", "3500"),
-		// HTTP Timeout, default is 3 seconds (use higher value for testing with bcrypt)
-		"request_timeout": config.Env("HTTP_REQUEST_TIMEOUT", 3),
+		// HTTP request timeout in seconds. The framework registers a global
+		// timeout middleware from this value; when a handler exceeds it the
+		// request is aborted mid-flight, truncating any response already being
+		// written (browsers report NS_ERROR_NET_PARTIAL_TRANSFER). Heavy
+		// super-admin pages (e.g. /admin/users) can exceed a 3s budget against
+		// a remote DB, so default to a safer value and allow overriding via env.
+		"request_timeout": config.Env("HTTP_REQUEST_TIMEOUT", 30),
 
 		// HTTP Client Configuration
 		"client": map[string]any{
